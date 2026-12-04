@@ -1,12 +1,11 @@
--- Monolith Voice Greetings 1.0.0 by Expand
+-- Monolith Voice Greetings 1.0.1 by Expand
 -- Monolith stalkers greet you with the greeting lines of other factions (chosen in MCM), because every
 -- Monolith greeting file is silent (vanilla monolith_3 and Dux's monolith_1 / monolith_2 are a 0.2 s
 -- placeholder).
 --
 -- How it works
---  * Which NPCs: those whose voice set is monolith_N (npc:sound_prefix()). An NPC with any other voice
---    keeps his own greeting. Voice _3 (gas mask) borrows the masked _3 lines of a faction, every other
---    Monolith voice borrows the clear _1 lines, like vanilla pairs voices with outfits.
+--  * Which NPCs: those with the exact monolith_1, monolith_2, or monolith_3 sound prefix.
+--    Voice _3 borrows masked _3 lines; voices _1 and _2 borrow clear _1 lines.
 --  * Which faction: one of the factions enabled in MCM, picked from the NPC id, so the same stalker always
 --    uses the same voice (until the faction list is changed).
 --  * Walking past (vanilla): xr_meet plays the theme meet_hello through xr_sound.set_sound_play. We wrap
@@ -19,12 +18,17 @@
 --    spawn. We add one theme to one NPC when he first needs it (sound_theme's own init_npc) and forget it
 --    when he goes offline, because the engine object and its sounds are gone then.
 --  * No per-frame work: one string compare per NPC voice line, the rest only when a Monolith greets.
---  * Nothing is saved.
+--  * Borrowed themes skip clip history in saves. X-Ray can still save the active theme name.
 
 local sformat = string.format
-local smatch = string.match
 
 local TAG = "[MonolithVoiceGreetings]"
+
+local MASK_BY_PREFIX = {
+	["characters_voice\\human\\monolith_1\\"] = "1",
+	["characters_voice\\human\\monolith_2\\"] = "1",
+	["characters_voice\\human\\monolith_3\\"] = "3",
+}
 
 -- factions that can lend their greeting lines: MCM key = voice set prefix (all have _1 and _3 in vanilla)
 local FACTIONS = { "greh", "military", "stalker", "csky", "dolg", "freedom", "bandit", "ecolog" }
@@ -134,9 +138,8 @@ local function borrowed_theme(npc, npc_id, dialog)
 	local n = #pool
 	if n == 0 then return nil end
 	local prefix = npc:sound_prefix()
-	local voice = prefix and smatch(prefix, "monolith_(%d)")
-	if not voice then return nil end
-	local mask = (voice == "3") and "3" or "1"
+	local mask = MASK_BY_PREFIX[prefix]
+	if not mask then return nil end
 	local faction = pool[npc_id % n + 1]
 	local name = THEMES[faction][mask][dialog]
 	if not ensure_loaded(npc, npc_id, name) then return nil end

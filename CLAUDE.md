@@ -27,8 +27,8 @@ Shipped readmes: `src/README_EN.txt`, `src/README_RU.txt` (cp1251). Started 2026
   Listening page of all vanilla greetings: `reports\monolith-greeting-candidates\index.html` (git-ignored).
 
 ## How it works (keep)
-- Target NPCs: `npc:sound_prefix()` matches `monolith_(%d)`. Community is not checked: a Monolith with another
-  voice keeps his own greeting.
+- Target NPCs: exact `characters_voice\\human\\monolith_<1|2|3>\\` prefixes, with clear lines for _1/_2 and masked lines for _3.
+  Community is not checked: a Monolith with another voice keeps his own greeting.
 - Faction per NPC: `pool[npc_id % #pool + 1]` (pool = enabled factions in FACTIONS order) -> stable, nothing saved.
 - Themes are on demand: `avail_communities = mvg_on_demand` (no real community) so `sound_theme.init_npc_sound`
   never loads them at spawn; `ensure_loaded` calls `theme:init_npc(npc)` once per NPC while online and saves /
@@ -53,3 +53,6 @@ Shipped readmes: `src/README_EN.txt`, `src/README_RU.txt` (cp1251). Started 2026
 ## Open items
 - 0.1.0: Expand tested the build in game (2026-11-17, "Build tested"); released with Dialog Greetings 1.0.5 (first as v0.1.0 by mistake; re-released as v1.0.0 = version label only, the release skill's 1.0.0 question was skipped). GitHub: `expand0501/monolith-voice-greetings` (public, created 2026-11-17, released v1.0.0).
 - Needs Dialog Greetings 1.0.5 for dialog greetings of `monolith_1` NPCs.
+- 1.0.1: exact voice-prefix lookup and `dont_save = true` on the 32 borrowed themes. GAMMA's named save loader
+  can read older clip history and skips active theme names that are absent after uninstalling. Walking and dialog
+  timing are unchanged. In-game upgrade and uninstall checks are pending.

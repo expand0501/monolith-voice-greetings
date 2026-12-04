@@ -1,5 +1,6 @@
 # Changelog - Monolith Voice Greetings by Expand
 
+- 1.0.1: Borrow greetings only for the exact Monolith 1, 2, and 3 voice prefixes. Skip borrowed clip history in saves.
 - 1.0.0: first public release (version label only, no code changes).
 - 0.1.0: first version. Monolith stalkers (voice set `monolith_N`, whose `meet_hello` files are a 0.2 s silent
   placeholder) play other factions' greetings (MCM, default Sin + Military): `_3` voice -> masked `_3` lines, other

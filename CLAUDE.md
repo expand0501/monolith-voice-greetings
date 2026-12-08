@@ -24,7 +24,7 @@ Shipped readmes: `src/README_EN.txt`, `src/README_RU.txt` (cp1251). Started 2026
   pairing (Monolith `_3` voice -> faction `_3` lines, other Monolith voices -> `_1`); never use the monolith files.
 - Extraction tools used (scratch, not in the workspace): Python decoder for the X-Ray LZHuf file table
   (MAX_FREQ 0x4000, see `reference\repos\xray-monolith\src\xrCore\LzHuf.cpp`) + LZO1X for compressed files.
-  Listening page of all vanilla greetings: `reports\monolith-greeting-candidates\index.html` (git-ignored).
+  Listening page of all vanilla greetings: `D:\Gamma Files\Claude Mods\_reports-archive\monolith-greeting-candidates\index.html` (archive, not in git).
 
 ## How it works (keep)
 - Target NPCs: exact `characters_voice\\human\\monolith_<1|2|3>\\` prefixes, with clear lines for _1/_2 and masked lines for _3.

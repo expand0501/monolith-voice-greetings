@@ -1,5 +1,8 @@
 # Monolith Voice Greetings
 
+> **Merged into [Dialog Greetings](https://github.com/expand0501/dialog-greetings/releases) 1.1.0.** This mod is no longer updated. Install Dialog Greetings
+> 1.1.0 or newer and disable this one. MCM settings do not carry over.
+
 A mod for **S.T.A.L.K.E.R. Anomaly G.A.M.M.A.** by Expand.
 
 **[Download the latest version](https://github.com/expand0501/monolith-voice-greetings/releases)** · [Русский](#русский)
@@ -40,6 +43,9 @@ do not use it commercially and keep the same license.
 ---
 
 ## Русский
+
+> **Мод вошёл в [Dialog Greetings](https://github.com/expand0501/dialog-greetings/releases) 1.1.0** и больше не обновляется. Установите Dialog Greetings
+> 1.1.0 или новее, а этот мод отключите. Настройки MCM не переносятся.
 
 **[Скачать последнюю версию](https://github.com/expand0501/monolith-voice-greetings/releases)**
 
